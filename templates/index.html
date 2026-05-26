@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="id" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KalkulatorPro — Pengantar Pemrograman</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;800&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet" />
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg sticky-top kp-navbar">
+  <div class="container-fluid px-4">
+    <a class="navbar-brand kp-brand" href="#">
+      <span class="brand-icon">⌗</span> KalkulatorPro
+    </a>
+    <div class="d-flex align-items-center gap-3 ms-auto">
+      <button id="themeToggle" class="btn kp-theme-btn" title="Toggle tema">
+        <i class="bi bi-moon-stars-fill"></i>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="kp-hero text-center py-5">
+  <div class="container">
+    <div class="hero-badge mb-3">Tugas 1 · Pengantar Pemrograman 2025/2026</div>
+    <h1 class="hero-title">Kalkulator<br><span class="accent">Canggih</span></h1>
+    <p class="hero-sub">Aritmatika · Logika · Transformasi Bilangan</p>
+  </div>
+</header>
+
+<!-- MAIN CONTENT -->
+<main class="container py-4" id="mainContent">
+
+  <!-- TABS -->
+  <ul class="nav kp-tabs justify-content-center mb-4" id="mainTabs" role="tablist">
+    <li class="nav-item" role="presentation">
+      <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tab-aritmatika" role="tab">
+        <i class="bi bi-calculator me-1"></i> Aritmatika
+      </button>
+    </li>
+    <li class="nav-item" role="presentation">
+      <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-logika" role="tab">
+        <i class="bi bi-diagram-3 me-1"></i> Logika
+      </button>
+    </li>
+    <li class="nav-item" role="presentation">
+      <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-transformasi" role="tab">
+        <i class="bi bi-arrow-left-right me-1"></i> Transformasi
+      </button>
+    </li>
+    <li class="nav-item" role="presentation">
+      <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-history" role="tab">
+        <i class="bi bi-clock-history me-1"></i> Riwayat
+      </button>
+    </li>
+  </ul>
+
+  <div class="tab-content">
+
+    <!-- ── TAB ARITMATIKA ─────────────────────────────────── -->
+    <div class="tab-pane fade show active" id="tab-aritmatika" role="tabpanel">
+      <div class="row g-4">
+        <div class="col-lg-6">
+          <div class="kp-card">
+            <div class="kp-card-header"><i class="bi bi-plus-slash-minus me-2"></i>Operasi Aritmatika</div>
+            <div class="kp-card-body">
+
+              <!-- Operand A -->
+              <div class="mb-3">
+                <label class="kp-label">Bilangan A</label>
+                <input type="number" id="arA" class="form-control kp-input" placeholder="Masukkan bilangan..." />
+              </div>
+
+              <!-- Operator grid -->
+              <div class="mb-3">
+                <label class="kp-label">Operasi</label>
+                <div class="op-grid" id="opGrid">
+                  <button class="op-btn active" data-op="tambah" data-unary="false">+</button>
+                  <button class="op-btn" data-op="kurang" data-unary="false">−</button>
+                  <button class="op-btn" data-op="kali" data-unary="false">×</button>
+                  <button class="op-btn" data-op="bagi" data-unary="false">÷</button>
+                  <button class="op-btn" data-op="pangkat" data-unary="false">xʸ</button>
+                  <button class="op-btn" data-op="akar" data-unary="true">√x</button>
+                  <button class="op-btn" data-op="modulus" data-unary="false">mod</button>
+                  <button class="op-btn" data-op="floor" data-unary="false">//</button>
+                </div>
+              </div>
+
+              <!-- Operand B (hidden when unary) -->
+              <div class="mb-4" id="arBWrap">
+                <label class="kp-label">Bilangan B</label>
+                <input type="number" id="arB" class="form-control kp-input" placeholder="Masukkan bilangan..." />
+              </div>
+
+              <button class="btn kp-btn-primary w-100" onclick="hitungAritmatika()">
+                <i class="bi bi-lightning-charge me-1"></i> Hitung
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="kp-card h-100">
+            <div class="kp-card-header"><i class="bi bi-card-text me-2"></i>Hasil Perhitungan</div>
+            <div class="kp-card-body" id="arResult">
+              <div class="empty-state">
+                <div class="empty-icon">🧮</div>
+                <p>Hasil akan muncul di sini</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── TAB LOGIKA ──────────────────────────────────────── -->
+    <div class="tab-pane fade" id="tab-logika" role="tabpanel">
+      <div class="row g-4">
+        <div class="col-lg-6">
+          <div class="kp-card">
+            <div class="kp-card-header"><i class="bi bi-toggles me-2"></i>Operator Logika</div>
+            <div class="kp-card-body">
+
+              <div class="mb-3">
+                <label class="kp-label">Nilai A</label>
+                <div class="bool-toggle" id="boolA">
+                  <button class="bool-btn active" data-val="1">TRUE (1)</button>
+                  <button class="bool-btn" data-val="0">FALSE (0)</button>
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <label class="kp-label">Operator</label>
+                <div class="op-grid" id="logicGrid">
+                  <button class="op-btn active" data-op="and" data-unary="false">AND</button>
+                  <button class="op-btn" data-op="or" data-unary="false">OR</button>
+                  <button class="op-btn" data-op="not" data-unary="true">NOT</button>
+                  <button class="op-btn" data-op="xor" data-unary="false">XOR</button>
+                  <button class="op-btn" data-op="nand" data-unary="false">NAND</button>
+                  <button class="op-btn" data-op="nor" data-unary="false">NOR</button>
+                </div>
+              </div>
+
+              <div class="mb-4" id="boolBWrap">
+                <label class="kp-label">Nilai B</label>
+                <div class="bool-toggle" id="boolB">
+                  <button class="bool-btn active" data-val="1">TRUE (1)</button>
+                  <button class="bool-btn" data-val="0">FALSE (0)</button>
+                </div>
+              </div>
+
+              <button class="btn kp-btn-primary w-100" onclick="hitungLogika()">
+                <i class="bi bi-lightning-charge me-1"></i> Evaluasi
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="kp-card h-100">
+            <div class="kp-card-header"><i class="bi bi-card-text me-2"></i>Hasil</div>
+            <div class="kp-card-body" id="lgResult">
+              <div class="empty-state">
+                <div class="empty-icon">🔘</div>
+                <p>Hasil akan muncul di sini</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Truth table -->
+      <div class="kp-card mt-4">
+        <div class="kp-card-header"><i class="bi bi-table me-2"></i>Tabel Kebenaran Referensi</div>
+        <div class="kp-card-body overflow-auto">
+          <table class="table kp-table text-center mb-0">
+            <thead>
+              <tr><th>A</th><th>B</th><th>AND</th><th>OR</th><th>XOR</th><th>NAND</th><th>NOR</th><th>NOT A</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td><td>1</td></tr>
+              <tr><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td></tr>
+              <tr><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td></tr>
+              <tr><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── TAB TRANSFORMASI ────────────────────────────────── -->
+    <div class="tab-pane fade" id="tab-transformasi" role="tabpanel">
+
+      <!-- Sub-tabs -->
+      <ul class="nav kp-subtabs justify-content-center mb-4" role="tablist">
+        <li class="nav-item">
+          <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#sub-basis">Basis Bilangan</button>
+        </li>
+        <li class="nav-item">
+          <button class="nav-link" data-bs-toggle="tab" data-bs-target="#sub-suhu">Suhu</button>
+        </li>
+        <li class="nav-item">
+          <button class="nav-link" data-bs-toggle="tab" data-bs-target="#sub-currency">Mata Uang</button>
+        </li>
+        <li class="nav-item">
+          <button class="nav-link" data-bs-toggle="tab" data-bs-target="#sub-bonus">Bonus</button>
+        </li>
+      </ul>
+
+      <div class="tab-content">
+
+        <!-- Basis Bilangan -->
+        <div class="tab-pane fade show active" id="sub-basis">
+          <div class="row g-4">
+            <div class="col-lg-6">
+              <div class="kp-card">
+                <div class="kp-card-header">Konversi Basis Bilangan</div>
+                <div class="kp-card-body">
+                  <div class="mb-3">
+                    <label class="kp-label">Nilai</label>
+                    <input type="text" id="basisVal" class="form-control kp-input" placeholder="Masukkan nilai..." />
+                  </div>
+                  <div class="row mb-3">
+                    <div class="col">
+                      <label class="kp-label">Dari</label>
+                      <select id="basisDari" class="form-select kp-input">
+                        <option value="decimal">Desimal (10)</option>
+                        <option value="binary">Biner (2)</option>
+                        <option value="octal">Oktal (8)</option>
+                        <option value="hex">Heksadesimal (16)</option>
+                      </select>
+                    </div>
+                    <div class="col">
+                      <label class="kp-label">Ke</label>
+                      <select id="basisKe" class="form-select kp-input">
+                        <option value="binary">Biner (2)</option>
+                        <option value="decimal">Desimal (10)</option>
+                        <option value="octal">Oktal (8)</option>
+                        <option value="hex">Heksadesimal (16)</option>
+                      </select>
+                    </div>
+                  </div>
+                  <button class="btn kp-btn-primary w-100" onclick="konversiBasis()">Konversi</button>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-6">
+              <div class="kp-card h-100">
+                <div class="kp-card-header">Hasil</div>
+                <div class="kp-card-body" id="basisResult">
+                  <div class="empty-state"><div class="empty-icon">🔢</div><p>Hasil konversi di sini</p></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Suhu -->
+        <div class="tab-pane fade" id="sub-suhu">
+          <div class="row g-4">
+            <div class="col-lg-6">
+              <div class="kp-card">
+                <div class="kp-card-header">Konversi Suhu</div>
+                <div class="kp-card-body">
+                  <div class="mb-3">
+                    <label class="kp-label">Nilai Suhu</label>
+                    <input type="number" id="suhuVal" class="form-control kp-input" placeholder="Masukkan suhu..." />
+                  </div>
+                  <div class="row mb-3">
+                    <div class="col">
+                      <label class="kp-label">Dari</label>
+                      <select id="suhuDari" class="form-select kp-input">
+                        <option value="celsius">Celsius (°C)</option>
+                        <option value="fahrenheit">Fahrenheit (°F)</option>
+                        <option value="kelvin">Kelvin (K)</option>
+                        <option value="reamur">Réaumur (°Ré)</option>
+                      </select>
+                    </div>
+                    <div class="col">
+                      <label class="kp-label">Ke</label>
+                      <select id="suhuKe" class="form-select kp-input">
+                        <option value="fahrenheit">Fahrenheit (°F)</option>
+                        <option value="celsius">Celsius (°C)</option>
+                        <option value="kelvin">Kelvin (K)</option>
+                        <option value="reamur">Réaumur (°Ré)</option>
+                      </select>
+                    </div>
+                  </div>
+                  <button class="btn kp-btn-primary w-100" onclick="konversiSuhu()">Konversi</button>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-6">
+              <div class="kp-card h-100">
+                <div class="kp-card-header">Hasil</div>
+                <div class="kp-card-body" id="suhuResult">
+                  <div class="empty-state"><div class="empty-icon">🌡️</div><p>Hasil konversi di sini</p></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mata Uang -->
+        <div class="tab-pane fade" id="sub-currency">
+          <div class="row g-4">
+            <div class="col-lg-6">
+              <div class="kp-card">
+                <div class="kp-card-header">Konversi Mata Uang <span class="badge kp-badge ms-2">Kurs Statis</span></div>
+                <div class="kp-card-body">
+                  <div class="mb-3">
+                    <label class="kp-label">Jumlah</label>
+                    <input type="number" id="currVal" class="form-control kp-input" placeholder="Masukkan jumlah..." />
+                  </div>
+                  <div class="row mb-3">
+                    <div class="col">
+                      <label class="kp-label">Dari</label>
+                      <select id="currDari" class="form-select kp-input">
+                        <option value="IDR">IDR 🇮🇩</option>
+                        <option value="USD">USD 🇺🇸</option>
+                        <option value="EUR">EUR 🇪🇺</option>
+                        <option value="SGD">SGD 🇸🇬</option>
+                        <option value="MYR">MYR 🇲🇾</option>
+                        <option value="JPY">JPY 🇯🇵</option>
+                        <option value="GBP">GBP 🇬🇧</option>
+                        <option value="AUD">AUD 🇦🇺</option>
+                      </select>
+                    </div>
+                    <div class="col">
+                      <label class="kp-label">Ke</label>
+                      <select id="currKe" class="form-select kp-input">
+                        <option value="USD">USD 🇺🇸</option>
+                        <option value="IDR">IDR 🇮🇩</option>
+                        <option value="EUR">EUR 🇪🇺</option>
+                        <option value="SGD">SGD 🇸🇬</option>
+                        <option value="MYR">MYR 🇲🇾</option>
+                        <option value="JPY">JPY 🇯🇵</option>
+                        <option value="GBP">GBP 🇬🇧</option>
+                        <option value="AUD">AUD 🇦🇺</option>
+                      </select>
+                    </div>
+                  </div>
+                  <button class="btn kp-btn-primary w-100" onclick="konversiMataUang()">Konversi</button>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-6">
+              <div class="kp-card h-100">
+                <div class="kp-card-header">Hasil</div>
+                <div class="kp-card-body" id="currResult">
+                  <div class="empty-state"><div class="empty-icon">💱</div><p>Hasil konversi di sini</p></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bonus -->
+        <div class="tab-pane fade" id="sub-bonus">
+          <div class="row g-4">
+            <div class="col-lg-6">
+              <div class="kp-card">
+                <div class="kp-card-header">Faktorial <span class="badge kp-badge ms-1">Bonus</span></div>
+                <div class="kp-card-body">
+                  <div class="mb-3">
+                    <label class="kp-label">Bilangan n (0–20)</label>
+                    <input type="number" id="faktN" class="form-control kp-input" min="0" max="20" placeholder="Masukkan n..." />
+                  </div>
+                  <button class="btn kp-btn-primary w-100" onclick="hitungFaktorial()">Hitung Faktorial</button>
+                </div>
+              </div>
+              <div class="kp-card mt-4">
+                <div class="kp-card-header">Fibonacci <span class="badge kp-badge ms-1">Bonus</span></div>
+                <div class="kp-card-body">
+                  <div class="mb-3">
+                    <label class="kp-label">Deret hingga F(n), n (1–30)</label>
+                    <input type="number" id="fibN" class="form-control kp-input" min="1" max="30" placeholder="Masukkan n..." />
+                  </div>
+                  <button class="btn kp-btn-primary w-100" onclick="hitungFibonacci()">Hitung Fibonacci</button>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-6">
+              <div class="kp-card">
+                <div class="kp-card-header">Hasil Faktorial</div>
+                <div class="kp-card-body" id="faktResult">
+                  <div class="empty-state"><div class="empty-icon">❗</div><p>Hasil di sini</p></div>
+                </div>
+              </div>
+              <div class="kp-card mt-4">
+                <div class="kp-card-header">Hasil Fibonacci</div>
+                <div class="kp-card-body" id="fibResult">
+                  <div class="empty-state"><div class="empty-icon">🌀</div><p>Hasil di sini</p></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- end sub tab-content -->
+    </div>
+
+    <!-- ── TAB RIWAYAT ─────────────────────────────────────── -->
+    <div class="tab-pane fade" id="tab-history" role="tabpanel">
+      <div class="kp-card">
+        <div class="kp-card-header d-flex justify-content-between align-items-center">
+          <span><i class="bi bi-clock-history me-2"></i>Riwayat Perhitungan</span>
+          <button class="btn btn-sm kp-btn-danger" onclick="clearHistory()">
+            <i class="bi bi-trash me-1"></i>Hapus Semua
+          </button>
+        </div>
+        <div class="kp-card-body p-0" id="historyList">
+          <div class="empty-state py-5">
+            <div class="empty-icon">📋</div>
+            <p>Belum ada riwayat perhitungan</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end tab-content -->
+</main>
+
+<footer class="kp-footer text-center py-4 mt-5">
+  <p class="mb-0">KalkulatorPro · Tugas 1 Pengantar Pemrograman · 2025/2026</p>
+  <p class="footer-sub">Dibuat dengan Python + Flask · Bootstrap 5</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
